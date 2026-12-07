@@ -3,7 +3,7 @@
 <div class="container" style="display: flex; flex-wrap: wrap; gap: 16px;"> 
     @for(conf of filter();track conf.id){
         @if(conf.nbPlaces > 0){
-            <app-card [conf]="conf"></app-card>
+            <app-card [conf]="conf" (likerFromCard)="liker($event)" (addToFavoritesFromCard)="addToFavorites($event)"></app-card>
         }
 }@empty {
     <h2>Aucune conférence disponible pour le moment</h2>
